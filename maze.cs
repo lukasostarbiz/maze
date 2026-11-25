@@ -1,7 +1,11 @@
+using System.Text;
+
 namespace recursive_maze;
 
-public static class MazeGenerator{
+public static class MazeGenerator
+{
 
+	public static StringBuilder Log =  new StringBuilder();
 
 	// cell has walls in each directio
 	public class Cell
@@ -15,6 +19,11 @@ public static class MazeGenerator{
 		public bool RightWall => Walls[1] == 1;
 		public bool BottomWall => Walls[2] == 1;
 		public bool LeftWall => Walls[3] == 1;
+		
+		public void DrillTop() => Walls[0] = 0;
+		public void DrillRight() => Walls[1] = 0;
+		public void DrillBottom() => Walls[2] = 0;
+		public void DrillLeft() => Walls[3] = 0;
 	}
 
 	public static Cell[,] Generate(int width, int height)
@@ -39,47 +48,53 @@ public static class MazeGenerator{
 		// - if that cell is traversed, pick another direction
 		// - if no valid dirs available, return
 		// ???
+		Log.AppendLine($"entering {x},{y}");
 		grid[x, y].Traversed = true;
-		
-		//decide on direction
-		var randomDir = Random.Shared.Next(0, 3);
 
-		switch (randomDir)
+		//benerate random directions
+		int[] dirs = {0, 1, 2, 3};
+		Random.Shared.Shuffle(dirs);
+		foreach (var dir in dirs)
 		{
-			case 0:	// UP
-				//check for  out od bounds or already traversed
-				if (y - 1 < 0 || grid[x, y - 1].Traversed)
-					return;
+			switch (dir)
+			{
+				case 0:	// UP
+					//check for  out od bounds or already traversed
+					if (y - 1 < 0 || grid[x, y - 1].Traversed)
+						break;
 				
-				// drill in next direction - tear down my wall in that direction and recurse in next cell
-				grid[x, y].Walls[randomDir] = 0;
+					// drill in next direction - tear down my wall in that direction and recurse in next cell
+					grid[x, y].Walls[dir] = 0;
 				
-				//recurse into next cell
-			    DrillRecursively(grid, x, y - 1, width, height);
-				break;
-			case 1: // LEFT
-				if(x + 1 >= width || grid[x + 1, y].Traversed)
-					return;
-				grid[x, y].Walls[randomDir] = 0;
+					//recurse into next cell
+					DrillRecursively(grid, x, y - 1, width, height);
+					break;
+				case 1: // LEFT
+					if(x + 1 >= width || grid[x + 1, y].Traversed)
+						break;
+					grid[x, y].Walls[dir] = 0;
 				
-				//recurse into next cell
-				DrillRecursively(grid, x+1, y, width, height);
-				break;
-			case 2: // DOWN
-				if(y + 1 >= height || grid[x, y + 1].Traversed) 
-					return;
-				grid[x, y].Walls[randomDir] = 0;
-				DrillRecursively(grid, x, y+1, width, height);
-				break;
-			case 3: // RIGHT
-				if(x - 1 < 0 || grid[x - 1, y].Traversed) 
-					return;
-				grid[x, y].Walls[randomDir] = 0;
-				DrillRecursively(grid, x-1, y, width, height);
-				break;
-			default:
-				return;
+					//recurse into next cell
+					DrillRecursively(grid, x+1, y, width, height);
+					break;
+				case 2: // DOWN
+					if(y + 1 >= height || grid[x, y + 1].Traversed) 
+						break;
+					grid[x, y].Walls[dir] = 0;
+					DrillRecursively(grid, x, y+1, width, height);
+					break;
+				case 3: // RIGHT
+					if(x - 1 < 0 || grid[x - 1, y].Traversed) 
+						break;
+					grid[x, y].Walls[dir] = 0;
+					DrillRecursively(grid, x-1, y, width, height);
+					break;
+				default:
+					break;
+			}
 		}
+
+		Log.AppendLine($"exiting {x},{y}");
 		
 	}
 
@@ -107,7 +122,7 @@ public static class MazeGenerator{
 				Console.Write("+");
 
 				//top wall
-				Console.Write(cell.TopWall ? "--" : "  ");
+				Console.Write(cell.TopWall ? "---" : "   ");
 				Console.Write("+");
 			}
 
@@ -122,7 +137,8 @@ public static class MazeGenerator{
 				Console.Write(cell.LeftWall ? "|" : " ");
 
 				// actual cell
-				Console.Write("  ");
+				Console.Write($"{r},{c}");
+				// Console.Write("  ");
 
 				//right wall
 				Console.Write(cell.RightWall ? "|" : " ");
@@ -138,9 +154,37 @@ public static class MazeGenerator{
 			Console.Write("+");
 
 			//top wall
-			Console.Write(cell.BottomWall ? "--" : "  ");
+			Console.Write(cell.BottomWall ? "---" : "   ");
 			Console.Write("+");
 		}
+	}
+
+	public static void PrintCell(Cell cell)
+	{
+		//top wall
+		Console.Write("+");
+		Console.Write(cell.TopWall ? "--" : "  ");
+		Console.Write("+");
+		
+		Console.WriteLine();
+		
+		//left wall
+		Console.Write(cell.LeftWall ? "|" : " ");
+
+		// actual cell
+		Console.Write("  ");
+
+		//right wall
+		Console.Write(cell.RightWall ? "|" : " ");
+		
+		Console.WriteLine();
+		
+		//bottom wall
+		Console.Write("+");
+		Console.Write(cell.BottomWall ? "--" : "  ");
+		Console.Write("+");
+
+		
 	}
 
 }
