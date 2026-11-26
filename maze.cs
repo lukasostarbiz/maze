@@ -122,7 +122,7 @@ public static class MazeGenerator
 				Console.Write("+");
 
 				//top wall
-				Console.Write(cell.TopWall ? "---" : "   ");
+				Console.Write(cell.TopWall ? "--" : "  ");
 				Console.Write("+");
 			}
 
@@ -137,8 +137,8 @@ public static class MazeGenerator
 				Console.Write(cell.LeftWall ? "|" : " ");
 
 				// actual cell
-				Console.Write($"{r},{c}");
-				// Console.Write("  ");
+				// Console.Write($"{r},{c}");
+				Console.Write("  ");
 
 				//right wall
 				Console.Write(cell.RightWall ? "|" : " ");
@@ -154,7 +154,7 @@ public static class MazeGenerator
 			Console.Write("+");
 
 			//top wall
-			Console.Write(cell.BottomWall ? "---" : "   ");
+			Console.Write(cell.BottomWall ? "--" : "  ");
 			Console.Write("+");
 		}
 	}
