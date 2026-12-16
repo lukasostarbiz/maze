@@ -1,13 +1,11 @@
-using System.ComponentModel;
 using System.Text;
 
 namespace recursive_maze;
 
 public static class MazeGenerator
 {
+	public static StringBuilder Log = new StringBuilder();
 
-	public static StringBuilder Log =  new StringBuilder();
-	
 	public enum EDirection
 	{
 		Up = 0,
@@ -28,11 +26,6 @@ public static class MazeGenerator
 		public bool RightWall => Walls[1] == 1;
 		public bool BottomWall => Walls[2] == 1;
 		public bool LeftWall => Walls[3] == 1;
-
-		// public void DrillUp() => Walls[0] = 0;
-		// public void DrillRight() => Walls[1] = 0;
-		// public void DrillDown() => Walls[2] = 0;
-		// public void DrillLeft() => Walls[3] = 0;
 
 		public void Drill(EDirection direction)
 		{
@@ -56,15 +49,23 @@ public static class MazeGenerator
 
 	public static Cell[,] Generate(int width, int height)
 	{
-		var grid = new Cell[width, height];
-		for (int i = 0; i < width; i++)
+		// var grid = new Cell[width, height];
+		// for (int i = 0; i < width; i++)
+		// {
+		// 	for (int j = 0; j < height; j++)
+		// 	{
+		// 		grid[i, j] = new Cell();
+		// 	}
+		// }
+		var grid = new Cell[height, width];
+		for (int i = 0; i < height; i++)
 		{
-			for (int j = 0; j < height; j++)
+			for (int j = 0; j < width; j++)
 			{
 				grid[i, j] = new Cell();
 			}
 		}
-		DrillRecursively(grid,0,0,width,height);
+		DrillRecursively(grid, 0, 0, width, height);
 		return grid;
 	}
 
@@ -88,7 +89,7 @@ public static class MazeGenerator
 		grid[x, y].Traversed = true;
 
 		//benerate random directions
-		var dirctions =  Enum.GetValues<EDirection>().ToArray();
+		var dirctions = Enum.GetValues<EDirection>().ToArray();
 		Random.Shared.Shuffle(dirctions);
 
 		int newX, newY;
@@ -96,8 +97,8 @@ public static class MazeGenerator
 		{
 			switch (direction)
 			{
-				case EDirection.Up:	// UP
-					newX = x-1;
+				case EDirection.Up: // UP
+					newX = x - 1;
 					newY = y;
 
 					//check for out od bounds or already traversed
@@ -108,32 +109,29 @@ public static class MazeGenerator
 					grid[x, y].Drill(EDirection.Up);
 					grid[newX, newY].Drill(EDirection.Down);
 
-
 					//recurse into next cell
 					Log.AppendLine($"from {x},{y} going {Enum.GetName(direction)} to {newX},{newY}");
 					DrillRecursively(grid, newX, newY, width, height);
 					break;
 				case EDirection.Right: // RIGHT
 					newX = x;
-					newY = y+1;
+					newY = y + 1;
 					if (!CoordValid(newX, newY, width, height) || grid[newX, newY].Traversed)
 						break;
-					
-					//grid[x, y].Walls[dir] = 1;
+
 					grid[x, y].Drill(EDirection.Right);
 					grid[newX, newY].Drill(EDirection.Left);
-					
-					//recurse into next cell
+
 					Log.AppendLine($"from {x},{y} going {Enum.GetName(direction)} to {newX},{newY}");
 					DrillRecursively(grid, newX, newY, width, height);
 					break;
 				case EDirection.Down: // DOWN
-					newX = x+1;
+					newX = x + 1;
 					newY = y;
 
 					if (!CoordValid(newX, newY, width, height) || grid[newX, newY].Traversed)
 						break;
-					
+
 					// drill this to next, and next from this
 					grid[x, y].Drill(EDirection.Down);
 					grid[newX, newY].Drill(EDirection.Up);
@@ -143,15 +141,15 @@ public static class MazeGenerator
 					break;
 				case EDirection.Left: // LEFT
 					newX = x;
-					newY = y-1;
+					newY = y - 1;
 
 					if (!CoordValid(newX, newY, width, height) || grid[newX, newY].Traversed)
 						break;
-					
+
 					// drill this to next, and next from this
 					grid[x, y].Drill(EDirection.Left);
 					grid[newX, newY].Drill(EDirection.Right);
-					
+
 					Log.AppendLine($"from {x},{y} going {Enum.GetName(direction)} to {newX},{newY}");
 					DrillRecursively(grid, newX, newY, width, height);
 					break;
@@ -168,9 +166,9 @@ public static class MazeGenerator
 	private static bool CoordValid(int x, int y, int width, int height)
 	{
 		return (x >= 0) &&
-		       (y >= 0) &&
-		       (x < width) &&
-		       (y < height);
+			   (y >= 0) &&
+			   (x < height) &&
+			   (y < width);
 	}
 
 
@@ -180,7 +178,8 @@ public static class MazeGenerator
 	/// <param name="grid"></param>
 	/// <param name="width"></param>
 	/// <param name="height"></param>
-	public static void Print(Cell[,] grid, int width, int height) {
+	public static void Print(Cell[,] grid, int width, int height)
+	{
 		// cell:
 		// +--++--+
 		// |  ||  |
@@ -226,7 +225,7 @@ public static class MazeGenerator
 		//draw bottom of the last cells
 		for (int c = 0; c < width; c++)
 		{
-			var cell = grid[height-1, c];
+			var cell = grid[height - 1, c];
 			Console.Write("+");
 
 			//top wall
@@ -235,6 +234,8 @@ public static class MazeGenerator
 		}
 	}
 
+
+	// for debugging purposes
 	public static void PrintCell(Cell cell)
 	{
 		//top wall
@@ -263,5 +264,5 @@ public static class MazeGenerator
 
 	}
 
-	
+
 }

@@ -30,16 +30,16 @@ return;
 #endif
 
 
-int Width = 10;
+int Width = 30;
 int Height = 10;
 
 
 
 var grid = MazeGenerator.Generate(Width, Height);
 
-MazeGenerator.Print(grid, Width, Height);
- return;
+ MazeGenerator.Print(grid, Width, Height);
 
+return;
 
 
 Console.WriteLine("\n\n__________________\n\n");
@@ -49,13 +49,13 @@ Console.WriteLine(MazeGenerator.Log.ToString());
 Console.WriteLine("\n\n__________________\n\n");
 // Console.WriteLine(MazeGenerator.Log.ToString());
 
-for(int i=0; i<Width; i++)
+for (int i = 0; i < Height; i++)
 {
-    for(int j=0; j<Height; j++)
+    for (int j = 0; j < Width; j++)
     {
         Console.WriteLine($"Cell {i},{j}");
-        MazeGenerator.PrintCell(grid[i,j]);
+        MazeGenerator.PrintCell(grid[i, j]);
         Console.WriteLine("\n");
     }
- 
+
 }
