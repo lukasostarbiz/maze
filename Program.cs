@@ -3,41 +3,44 @@
 
 using recursive_maze;
 
+#if false
+MazeGenerator.PrintCell(new MazeGenerator.Cell());
+Console.WriteLine("\n__________________");
 
-// MazeGenerator.PrintCell(new MazeGenerator.Cell());
-// Console.WriteLine("\n__________________");
+var c = new MazeGenerator.Cell();
+c.DrillUp();
+MazeGenerator.PrintCell(c);
+Console.WriteLine("\n__________________");
 
-// var c = new MazeGenerator.Cell();
-// c.DrillTop();
-// MazeGenerator.PrintCell(c);
-// Console.WriteLine("\n__________________");
+c = new MazeGenerator.Cell();
+c.DrillRight();
+MazeGenerator.PrintCell(c);
+Console.WriteLine("\n__________________");
 
-// c = new MazeGenerator.Cell();
-// c.DrillRight();
-// MazeGenerator.PrintCell(c);
-// Console.WriteLine("\n__________________");
+c = new MazeGenerator.Cell();
+c.DrillDown();
+MazeGenerator.PrintCell(c);
+Console.WriteLine("\n__________________");
 
-// c = new MazeGenerator.Cell();
-// c.DrillBottom();
-// MazeGenerator.PrintCell(c);
-// Console.WriteLine("\n__________________");
+c = new MazeGenerator.Cell();
+c.DrillLeft();
+MazeGenerator.PrintCell(c);
 
-// c = new MazeGenerator.Cell();
-// c.DrillLeft();
-// MazeGenerator.PrintCell(c);
+return;
+#endif
 
 
-
-// return;
-
-int Width = 3;
-int Height = 3;
+int Width = 10;
+int Height = 10;
 
 
 
 var grid = MazeGenerator.Generate(Width, Height);
 
 MazeGenerator.Print(grid, Width, Height);
+ return;
+
+
 
 Console.WriteLine("\n\n__________________\n\n");
 
