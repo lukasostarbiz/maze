@@ -30,8 +30,8 @@ return;
 #endif
 
 
-int Width = 10;
-int Height = 6;
+int Width = 20;
+int Height = 10;
 
     
 

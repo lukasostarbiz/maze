@@ -38,7 +38,7 @@ public static class MazeGenerator
 	{
 		// each cell has walls in each direction
 		// TOP, RIGHT, BOTTOM, LEFT
-		public int[] Walls = [1, 1, 1, 1];
+		public bool[] Walls = [true, true, true, true];
 		public bool Traversed = false;
 
 		// start and stop otions
@@ -46,28 +46,20 @@ public static class MazeGenerator
 		public bool End = false;
 		public int DistanceFromStart = 0;
 
-		public bool TopWall => Walls[0] == 1;
-		public bool RightWall => Walls[1] == 1;
-		public bool BottomWall => Walls[2] == 1;
-		public bool LeftWall => Walls[3] == 1;
+		public bool TopWall => Walls[0];
+		public bool RightWall => Walls[1];
+		public bool BottomWall => Walls[2];
+		public bool LeftWall => Walls[3];
 
 		public void Drill(EDirection direction)
 		{
-			switch (direction)
-			{
-				case EDirection.Up:
-					Walls[0] = 0;
-					break;
-				case EDirection.Right:
-					Walls[1] = 0;
-					break;
-				case EDirection.Down:
-					Walls[2] = 0;
-					break;
-				case EDirection.Left:
-					Walls[3] = 0;
-					break;
-			}
+			Walls[(int)direction] = false;
+			
+		}
+
+		internal bool HasWall(EDirection direction)
+		{
+			return Walls[(int)direction];
 		}
 	}
 
@@ -124,10 +116,11 @@ public static class MazeGenerator
 				{
 					foreach (var direction in Enum.GetValues<EDirection>().Shuffle())
 					{
-						if ((direction == EDirection.Up && i == 0) ||
+						if (((direction == EDirection.Up && i == 0) ||
 							(direction == EDirection.Down && i == height-1) ||
 							(direction == EDirection.Right && j == width-1) ||
-							(direction == EDirection.Left && i == 0))
+							(direction == EDirection.Left && i == 0)) &&
+							cell.HasWall(direction))
 							
 						{
 							cell.Drill(direction);
@@ -456,7 +449,7 @@ public static class MazeGenerator
 	}
 
 	
-	public static void PrintBlocky(Cell[,] grid, int width, int height)
+	public static void PrintBlocky(Cell[,] grid, int width, int height, bool showLabels = false)
 	{
 		for (int r = 0; r < height; r++)
 		{
@@ -491,13 +484,11 @@ public static class MazeGenerator
 				// actual cell
 				if (cell.Start)
 				{
-					// Console.Write($"-A-");
-					Console.Write($"   ");
+					Console.Write($"{(showLabels ? " A " : "   ")}");
 				}
 				else if(cell.End)
 				{
-					// Console.Write($"-E-");
-					Console.Write($"   ");
+					Console.Write($"{(showLabels ? " E " : "   ")}");
 				}
 				else
 				{
