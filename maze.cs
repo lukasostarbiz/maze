@@ -54,7 +54,6 @@ public static class MazeGenerator
 		public void Drill(EDirection direction)
 		{
 			Walls[(int)direction] = false;
-			
 		}
 
 		internal bool HasWall(EDirection direction)
@@ -119,7 +118,7 @@ public static class MazeGenerator
 						if (((direction == EDirection.Up && i == 0) ||
 							(direction == EDirection.Down && i == height-1) ||
 							(direction == EDirection.Right && j == width-1) ||
-							(direction == EDirection.Left && i == 0)) &&
+							(direction == EDirection.Left && j == 0)) &&
 							cell.HasWall(direction))
 							
 						{
